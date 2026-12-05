@@ -6,6 +6,9 @@ export default defineConfig(({ mode }) => {
   const target = env.VITE_API_URL || 'http://localhost:8000';
 
   return {
+    // Relative asset paths so the build works from a sub-path like
+    // https://<user>.github.io/<repo>/ (GitHub Pages).
+    base: './',
     plugins: [react()],
     server: {
       proxy: {

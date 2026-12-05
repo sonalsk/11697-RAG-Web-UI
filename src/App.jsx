@@ -55,29 +55,35 @@ export default function App() {
         <span className="brand-name">Ask Cooper</span>
       </header>
 
-      <img className="decor decor-portrait" src={portrait} alt="" aria-hidden="true" />
-      <img className="decor decor-building" src={building} alt="" aria-hidden="true" />
+      {/* Spacers share the spare height (see .spacer-top / .spacer-bottom) to place the block vertically.
+          The images are positioned relative to the block, so they move with the content. */}
+      <div className="spacer spacer-top" aria-hidden="true" />
+      <div className="stage">
+        <img className="decor decor-portrait" src={portrait} alt="" aria-hidden="true" />
+        <img className="decor decor-building" src={building} alt="" aria-hidden="true" />
 
-      <main className="content">
-        <h1 className="title">
-          Ask a question about <span className="title-name">Anna Julia Cooper</span>
-        </h1>
-        <p className="tagline">
-          Explore her life, ideas, and lasting impact through our RAG pipeline grounded in trusted sources.
-          {/* <br /> */}
+        <main className="content">
+          <h1 className="title">
+            Ask a question about <span className="title-name">Anna Julia Cooper</span>
+          </h1>
+          <p className="tagline">
+            Explore her life, ideas, and lasting impact through our RAG pipeline grounded in trusted sources.
+            {/* <br /> */}
           
-        </p>
+          </p>
 
-        <SearchBar
-          ref={inputRef}
-          value={question}
-          onChange={setQuestion}
-          onSubmit={submit}
-          loading={result.status === 'loading'}
-        />
-        <Suggestions onPick={pickSuggestion} />
-        <AnswerCard result={result} onRetry={() => submit(result.question)} />
-      </main>
+          <SearchBar
+            ref={inputRef}
+            value={question}
+            onChange={setQuestion}
+            onSubmit={submit}
+            loading={result.status === 'loading'}
+          />
+          <Suggestions onPick={pickSuggestion} />
+          <AnswerCard result={result} onRetry={() => submit(result.question)} />
+        </main>
+      </div>
+      <div className="spacer spacer-bottom" aria-hidden="true" />
 
       <div className="hills" aria-hidden="true" />
 
